@@ -1,49 +1,44 @@
-import Image from "next/image";
-import TestimonialImg from "@/public/images/large-testimonial.jpg";
+import { Check } from "lucide-react";
 
-export default function LargeTestimonial() {
+const bullets = [
+  "Written agreement before proceeding",
+  "Defined process and role explanation",
+  "Guided onboarding rather than self-service confusion",
+  "Clear payment structure",
+  "Staged disclosure before documents are requested",
+];
+
+export default function YourProtections() {
   return (
-    <section>
-      <div className="mx-auto max-w-2xl px-4 sm:px-6">
-        <div className="py-12 md:py-20">
-          <div className="space-y-3 text-center">
-            <div className="relative inline-flex">
-              <svg
-                className="absolute -left-6 -top-2 -z-10"
-                width={40}
-                height={49}
-                viewBox="0 0 40 49"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  d="M22.7976 -0.000136375L39.9352 23.4746L33.4178 31.7234L13.7686 11.4275L22.7976 -0.000136375ZM9.34947 17.0206L26.4871 40.4953L19.9697 48.7441L0.320491 28.4482L9.34947 17.0206Z"
-                  fill="#D1D5DB"
-                />
-              </svg>
-              <Image
-                className="rounded-full"
-                src={TestimonialImg}
-                width={48}
-                height={48}
-                alt="Large testimonial"
-              />
-            </div>
-            <p className="text-2xl font-bold text-gray-900">
-              “Simple has simplified my life in more ways than one. From
-              managing my sites to{" "}
-              <em className="italic text-gray-500">keeping track of tasks</em>,
-              it's become my go-to tool for everything.”
-            </p>
-            <div className="text-sm font-medium text-gray-500">
-              <span className="text-gray-700">Mary Sullivan</span>{" "}
-              <span className="text-gray-400">/</span>{" "}
-              <a className="text-blue-500" href="#0">
-                CTO at Microsoft
-              </a>
-            </div>
-          </div>
+    <section className="bg-white">
+      <div className="mx-auto max-w-[1100px] px-6 pb-24 md:pb-32">
+
+        <div className="mb-14 border-t border-gray-200 pt-12">
+          <p className="mb-4 text-sm font-medium uppercase tracking-widest text-blue-700">
+            Process &amp; Documentation
+          </p>
+          <h2 className="max-w-lg text-3xl font-bold tracking-tight text-gray-900 md:text-4xl">
+            A controlled, documented process
+          </h2>
         </div>
+
+        <div className="grid gap-10 md:grid-cols-2 md:gap-20">
+          <p className="text-base leading-relaxed text-gray-500 md:text-[15px]">
+            Approved candidates are only moved forward after a review step.
+            Before onboarding continues, we explain the role, the agreement, the verification process,
+            and the payment structure in plain language so you understand what you are agreeing to.
+          </p>
+          <ul className="space-y-0">
+            {bullets.map((bullet) => (
+              <li key={bullet} className="flex items-start gap-3 border-t border-gray-100 py-4">
+                <Check className="mt-1 h-3.5 w-3.5 shrink-0 text-blue-700" strokeWidth={2.5} />
+                <span className="text-[15px] text-gray-600 md:text-sm">{bullet}</span>
+              </li>
+            ))}
+            <li className="border-t border-gray-100" />
+          </ul>
+        </div>
+
       </div>
     </section>
   );

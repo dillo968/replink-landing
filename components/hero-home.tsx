@@ -1,152 +1,92 @@
-import Image from "next/image";
-import PageIllustration from "@/components/page-illustration";
-import Avatar01 from "@/public/images/avatar-01.jpg";
-import Avatar02 from "@/public/images/avatar-02.jpg";
-import Avatar03 from "@/public/images/avatar-03.jpg";
-import Avatar04 from "@/public/images/avatar-04.jpg";
-import Avatar05 from "@/public/images/avatar-05.jpg";
-import Avatar06 from "@/public/images/avatar-06.jpg";
+import { Check } from "lucide-react";
+
+const trustItems = [
+  "Written agreement",
+  "Fixed annual payment",
+  "Guided onboarding",
+  "Clear process",
+];
 
 export default function HeroHome() {
   return (
-    <section className="relative">
-      <PageIllustration />
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        {/* Hero content */}
-        <div className="pb-12 pt-32 md:pb-20 md:pt-40">
-          {/* Section header */}
-          <div className="pb-12 text-center md:pb-16">
-            <div
-              className="mb-6 border-y [border-image:linear-gradient(to_right,transparent,--theme(--color-slate-300/.8),transparent)1]"
-              data-aos="zoom-y-out"
+    <section className="bg-white pt-16">
+      <div className="mx-auto max-w-[1100px] px-6">
+        <div className="border-t border-gray-200 pt-20 pb-24 md:pt-28 md:pb-32">
+
+          <p className="mb-6 text-sm font-medium uppercase tracking-widest text-blue-700">
+            For UK Residents Only
+          </p>
+
+          <h1 className="mb-8 max-w-3xl text-[2.5rem] font-bold leading-[1.1] tracking-tight text-gray-900 md:text-6xl">
+            Get paid £500 a year to act as a verified director for a UK Amazon seller company.
+          </h1>
+
+          <p className="mb-10 max-w-xl text-lg leading-relaxed text-gray-500">
+            We work with approved candidates who are appointed to a UK company, complete a one-time identity check, and move forward under a written agreement with a fixed annual payment.
+          </p>
+
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+            <a
+              href="/apply"
+              className="inline-flex h-12 w-full items-center justify-center rounded bg-blue-700 px-7 text-[15px] font-medium text-white transition hover:bg-blue-800 sm:w-auto"
             >
-              <div className="-mx-0.5 flex justify-center -space-x-3">
-                <Image
-                  className="box-content rounded-full border-2 border-gray-50"
-                  src={Avatar01}
-                  width={32}
-                  height={32}
-                  alt="Avatar 01"
-                />
-                <Image
-                  className="box-content rounded-full border-2 border-gray-50"
-                  src={Avatar02}
-                  width={32}
-                  height={32}
-                  alt="Avatar 01"
-                />
-                <Image
-                  className="box-content rounded-full border-2 border-gray-50"
-                  src={Avatar03}
-                  width={32}
-                  height={32}
-                  alt="Avatar 02"
-                />
-                <Image
-                  className="box-content rounded-full border-2 border-gray-50"
-                  src={Avatar04}
-                  width={32}
-                  height={32}
-                  alt="Avatar 03"
-                />
-                <Image
-                  className="box-content rounded-full border-2 border-gray-50"
-                  src={Avatar05}
-                  width={32}
-                  height={32}
-                  alt="Avatar 04"
-                />
-                <Image
-                  className="box-content rounded-full border-2 border-gray-50"
-                  src={Avatar06}
-                  width={32}
-                  height={32}
-                  alt="Avatar 05"
+              See If I Qualify
+            </a>
+            <a
+              href="#how-it-works"
+              className="inline-flex h-12 w-full items-center justify-center rounded border border-gray-300 px-7 text-[15px] font-medium text-gray-700 transition hover:border-gray-400 hover:bg-gray-50 sm:w-auto"
+            >
+              How It Works
+            </a>
+          </div>
+
+          <p className="mt-4 text-[15px] text-gray-400 md:text-sm">
+            Takes around 60 seconds. No fee to apply. We review eligibility before any documents are requested.
+          </p>
+
+          <div className="mt-12 grid grid-cols-1 gap-x-10 gap-y-3.5 border-t border-gray-100 pt-8 sm:grid-cols-2 sm:max-w-md">
+            {trustItems.map((item) => (
+              <div key={item} className="flex items-center gap-2.5 text-[15px] text-gray-600 md:text-sm">
+                <Check className="h-3.5 w-3.5 shrink-0 text-blue-700" strokeWidth={2.5} />
+                {item}
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-10 border-t border-gray-100 pt-8">
+            <p className="mb-5 text-sm text-gray-400 md:text-xs">
+              Relevant to marketplace-based ecommerce sellers, including
+            </p>
+            <div className="grid max-w-md grid-cols-2 items-center gap-x-6">
+              <div className="flex justify-center">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/logo-amazon.svg"
+                  alt="Amazon"
+                  width={155}
+                  height={48}
+                  loading="eager"
+                  decoding="async"
+                  className="h-11 w-auto sm:h-12"
+                  style={{ filter: "grayscale(1) opacity(0.6)" }}
                 />
               </div>
-            </div>
-            <h1
-              className="mb-6 border-y text-5xl font-bold [border-image:linear-gradient(to_right,transparent,--theme(--color-slate-300/.8),transparent)1] md:text-6xl"
-              data-aos="zoom-y-out"
-              data-aos-delay={150}
-            >
-              The website builder you're <br className="max-lg:hidden" />
-              looking for
-            </h1>
-            <div className="mx-auto max-w-3xl">
-              <p
-                className="mb-8 text-lg text-gray-700"
-                data-aos="zoom-y-out"
-                data-aos-delay={300}
-              >
-                Simple is a modern website builder powered by AI that changes
-                how companies create user interfaces together.
-              </p>
-              <div className="relative before:absolute before:inset-0 before:border-y before:[border-image:linear-gradient(to_right,transparent,--theme(--color-slate-300/.8),transparent)1]">
-                <div
-                  className="mx-auto max-w-xs sm:flex sm:max-w-none sm:justify-center"
-                  data-aos="zoom-y-out"
-                  data-aos-delay={450}
-                >
-                  <a
-                    className="btn group mb-4 w-full bg-linear-to-t from-blue-600 to-blue-500 bg-[length:100%_100%] bg-[bottom] text-white shadow-sm hover:bg-[length:100%_150%] sm:mb-0 sm:w-auto"
-                    href="#0"
-                  >
-                    <span className="relative inline-flex items-center">
-                      Start Free Trial{" "}
-                      <span className="ml-1 tracking-normal text-blue-300 transition-transform group-hover:translate-x-0.5">
-                        -&gt;
-                      </span>
-                    </span>
-                  </a>
-                  <a
-                    className="btn w-full bg-white text-gray-800 shadow-sm hover:bg-gray-50 sm:ml-4 sm:w-auto"
-                    href="#0"
-                  >
-                    Learn More
-                  </a>
-                </div>
+              <div className="flex justify-center">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/logo-temu.svg"
+                  alt="Temu"
+                  width={80}
+                  height={80}
+                  loading="eager"
+                  decoding="async"
+                  className="h-[72px] w-[72px] sm:h-20 sm:w-20"
+                  style={{ filter: "grayscale(1) opacity(0.6)" }}
+                />
               </div>
             </div>
           </div>
-          {/* Hero image */}
-          <div
-            className="mx-auto max-w-3xl"
-            data-aos="zoom-y-out"
-            data-aos-delay={600}
-          >
-            <div className="relative aspect-video rounded-2xl bg-gray-900 px-5 py-3 shadow-xl before:pointer-events-none before:absolute before:-inset-5 before:border-y before:[border-image:linear-gradient(to_right,transparent,--theme(--color-slate-300/.8),transparent)1] after:absolute after:-inset-5 after:-z-10 after:border-x after:[border-image:linear-gradient(to_bottom,transparent,--theme(--color-slate-300/.8),transparent)1]">
-              <div className="relative mb-8 flex items-center justify-between before:block before:h-[9px] before:w-[41px] before:bg-[length:16px_9px] before:[background-image:radial-gradient(circle_at_4.5px_4.5px,var(--color-gray-600)_4.5px,transparent_0)] after:w-[41px]">
-                <span className="text-[13px] font-medium text-white">
-                  cruip.com
-                </span>
-              </div>
-              <div className="font-mono text-gray-500 [&_span]:opacity-0">
-                <span className="animate-[code-1_10s_infinite] text-gray-200">
-                  npm login
-                </span>{" "}
-                <span className="animate-[code-2_10s_infinite]">
-                  --registry=https://npm.pkg.github.com
-                </span>
-                <br />
-                <span className="animate-[code-3_10s_infinite]">
-                  --scope=@phanatic
-                </span>{" "}
-                <span className="animate-[code-4_10s_infinite]">
-                  Successfully logged-in.
-                </span>
-                <br />
-                <br />
-                <span className="animate-[code-5_10s_infinite] text-gray-200">
-                  npm publish
-                </span>
-                <br />
-                <span className="animate-[code-6_10s_infinite]">
-                  Package published.
-                </span>
-              </div>
-            </div>
-          </div>
+
         </div>
       </div>
     </section>
